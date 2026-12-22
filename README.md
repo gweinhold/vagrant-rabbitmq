@@ -8,8 +8,10 @@ https://www.vagrantup.com/docs/installation/
 
     git clone https://github.com/gweinhold/vagrant-rabbitmq.git
     cd vagrant-rabbitmq
-    vagrant up
+    RABBITMQ_USER=myadmin RABBITMQ_PASS='<strong-password>' vagrant up
 
-Open browser to http://localhost:15672 (guest/guest)
+If `RABBITMQ_PASS` is not provided, provisioning generates a random password and prints it once to stdout (the default `guest` account remains restricted to guest loopback).
 
-AMQP is up and running at http://localhost:5672
+Open browser to http://127.0.0.1:15672 and sign in with your configured user.
+
+AMQP is up and running at amqp://127.0.0.1:5672
